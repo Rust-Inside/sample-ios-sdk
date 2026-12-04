@@ -1,2 +1,3 @@
 example/.build/
 example/.swiftpm/
+example/vendor/

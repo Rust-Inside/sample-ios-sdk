@@ -1,4 +1,4 @@
-# Swift / iOS SDK · v0.3.0
+# Swift / iOS SDK
 
 [한국어](README.ko.md)
 
@@ -12,23 +12,26 @@ In Xcode, open File → Add Package Dependencies. Add this URL at exact version 
 https://github.com/Rust-Inside/sample-ios-sdk.git
 ```
 
-## Read a profile and report a post
+## Shared report rule
+
+Swift links the Rust rule as an XCFramework for macOS and arm64 iOS devices and simulators. Both the app and the server use that function to reject self-reports.
 
 ```swift
-import SampleRustCoreSDK
+import ReportPolicy
 
-let api = RpcClient(baseURL: origin, authorization: "Bearer \(token)")
-let profile = try await api.getMe()
-let receipt = try await api.report("post-42", .spam)
+if report_can_report(feed.viewer_id, post.author_id) {
+    let receipt = try await client.report(post.id, .spam)
+}
 ```
 
-The server returns a receipt after it saves the report in SQLite. On an iPhone, use a server URL the device can reach.
+On iPhone, use a server address reachable from the device.
 
 ## Run the example
 
-Start the [Rust server](https://github.com/Rust-Inside/sample-rust-core). Set the same `SAMPLE_API_TOKEN` in your shell and run the example from main. `SAMPLE_API_ORIGIN` defaults to `http://127.0.0.1:8080`.
+Clone [sample-rust-core](https://github.com/Rust-Inside/sample-rust-core) next to this repository and run its main branch. Use Xcode and rustup. Set the same `SAMPLE_API_TOKEN` in the example shell. `SAMPLE_API_ORIGIN` defaults to `http://127.0.0.1:8080`.
 
 ```sh
+bash ../sample-rust-core/scripts/build-policy.sh apple example/vendor
 swift run --package-path example ReportExample
 ```
 
