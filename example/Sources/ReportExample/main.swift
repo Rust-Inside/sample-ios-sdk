@@ -1,6 +1,5 @@
 import Foundation
 import SampleRustCoreSDK
-import ReportPolicy
 
 struct Feed: Decodable {
     struct Post: Decodable {
@@ -27,7 +26,7 @@ let (data, response) = try await URLSession.shared.data(for: request)
 guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
 let feed = try JSONDecoder().decode(Feed.self, from: data)
 for post in feed.posts {
-    guard report_can_report(feed.viewer_id, post.author_id) else {
+    guard try client.canReport(feed.viewer_id, post.author_id) else {
         print("Skipped \(post.id)")
         continue
     }
