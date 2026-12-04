@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "ReportExample", platforms: [.macOS(.v14), .iOS(.v18)],
-    dependencies: [.package(url: "https://github.com/Rust-Inside/sample-ios-sdk.git", exact: "0.4.0")],
+    dependencies: [.package(url: "https://github.com/Rust-Inside/sample-ios-sdk.git", exact: "0.5.0")],
     targets: [.executableTarget(
         name: "ReportExample",
         dependencies: [.product(name: "SampleRustCoreSDK", package: "sample-ios-sdk")]
