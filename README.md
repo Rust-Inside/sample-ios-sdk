@@ -2,11 +2,11 @@
 
 [한국어](README.ko.md)
 
-Use this HTTP client to read the signed-in profile and submit a post report. The Rust server saves the report in SQLite and returns a receipt.
+Call the Rust API from Swift 6 on iOS 18+ or macOS 14+.
 
 ## Installation
 
-Add the repository below in Xcode under **File → Add Package Dependencies**, choose exact version `0.3.0` and link `SampleRustCoreSDK` to the app target. The source package uses Swift 6, iOS 18+ or macOS 14+.
+In Xcode, open File → Add Package Dependencies. Add this URL at exact version `0.3.0` and link `SampleRustCoreSDK` to your target.
 
 ```text
 https://github.com/Rust-Inside/sample-ios-sdk.git
@@ -22,11 +22,11 @@ let profile = try await api.getMe()
 let receipt = try await api.report("post-42", .spam)
 ```
 
-On an iPhone, use a service URL reachable from the device.
+The server returns a receipt after it saves the report in SQLite. On an iPhone, use a server URL the device can reach.
 
 ## Run the example
 
-Start the [Rust server](https://github.com/Rust-Inside/sample-rust-core), set the same `SAMPLE_API_TOKEN` in the example shell, and run from the default branch of this repository. `SAMPLE_API_ORIGIN` defaults to `http://127.0.0.1:8080`.
+Start the [Rust server](https://github.com/Rust-Inside/sample-rust-core). Set the same `SAMPLE_API_TOKEN` in your shell and run the example from main. `SAMPLE_API_ORIGIN` defaults to `http://127.0.0.1:8080`.
 
 ```sh
 swift run --package-path example ReportExample
